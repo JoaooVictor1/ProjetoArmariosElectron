@@ -1,60 +1,209 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <title>OLIVERS cabinets</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="login-box">
-      <img src="../assets/logo.jpeg" width="200" />
-      <h2>Registrar</h2>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar - OLIVERS Cabinets</title>
+  <style>
+    :root {
+      --bg-body: #0a0c10;
+      --bg-card: #161b22;
+      --bg-input: #0d1117;
+      --primary: #58a6ff;
+      --primary-hover: #1f6feb;
+      --border: #30363d;
+      --text-main: #c9d1d9;
+      --text-muted: #8b949e;
+      --success: #3fb950;
+      --danger: #f85149;
+    }
 
-      <input id="cpf" placeholder="CPF (Somente número)" />
-      <input id="senha" type="password" placeholder="Senha" />
-      <button onclick="registrar()">Criar Conta</button>
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
 
-      <p>Já tem conta? <a href="login.html">Fazer login</a></p>
+    .login-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 40px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
 
-      <!-- Aqui vamos mostrar mensagens sem usar alert -->
-      <p id="msg" style="color: red; margin-top: 10px;"></p>
-    </div>
+    .login-box img {
+      border-radius: 12px;
+      margin-bottom: 20px;
+      background: var(--bg-input);
+      padding: 5px;
+      border: 1px solid var(--border);
+    }
 
-    <script>
-      function registrar() {
-        const usuario = document.getElementById("cpf").value.trim();
-        const senha = document.getElementById("senha").value.trim();
-        const msg = document.getElementById("msg");
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f0f6fc;
+    }
 
-        if (!usuario || !senha) {
-          msg.textContent = "Preencha todos os campos!";
-          return;
-        }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+    }
 
-        fetch("http://localhost:3000/auth/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ usuario, senha }),
-        })
-        .then(res => res.json().then(data => ({ ok: res.ok, body: data })))
-        .then(({ ok, body }) => {
-          msg.textContent = body.message; // mostra a mensagem
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 25px;
+    }
 
-          if (ok) {
-            msg.style.color = "green"; // sucesso em verde
-            setTimeout(() => {
-              window.location.href = "login.html"; // redireciona após 3s
-            }, 1000);
-          } else {
-            msg.style.color = "red"; // erro em vermelho
-          }
-        })
-        .catch(err => {
-          console.error("Erro na requisição:", err);
-          msg.textContent = "Ocorreu um erro no servidor.";
-          msg.style.color = "red";
-        });
+    input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+    }
+
+    button {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .footer-text {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #msg {
+      min-height: 20px;
+      font-size: 0.85rem;
+      margin-top: 15px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+  <img src="../assets/logo.jpeg" width="100" alt="Logo">
+  <h2>Crie sua conta</h2>
+  <p class="subtitle">Cadastre-se para acessar os armários</p>
+
+  <div class="input-group">
+    <input id="cpf" type="text" placeholder="CPF (somente números)">
+    <input id="senha" type="password" placeholder="Crie uma senha forte">
+  </div>
+
+  <button onclick="registrar()">Criar minha conta</button>
+
+  <p id="msg"></p>
+
+  <div class="footer-text">
+    Já tem uma conta? <a href="login.html">Fazer login</a>
+  </div>
+</div>
+
+<script>
+  function registrar() {
+    const usuario = document.getElementById("cpf").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+    const msg = document.getElementById("msg");
+    const btn = document.querySelector("button");
+
+    if (!usuario || !senha) {
+      msg.textContent = "⚠️ Preencha todos os campos!";
+      msg.style.color = "var(--danger)";
+      return;
+    }
+
+    // Feedback visual de carregamento
+    btn.disabled = true;
+    btn.innerText = "CADASTRANDO...";
+    msg.textContent = "";
+
+    fetch("http://localhost:3000/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario, senha }),
+    })
+    .then(res => res.json().then(data => ({ ok: res.ok, body: data })))
+    .then(({ ok, body }) => {
+      msg.textContent = body.message;
+
+      if (ok) {
+        msg.style.color = "var(--success)";
+        msg.textContent = "✅ " + body.message;
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1500);
+      } else {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "❌ " + (body.message || "Erro no cadastro");
+        btn.disabled = false;
+        btn.innerText = "CRIAR MINHA CONTA";
       }
-    </script>
-  </body>
+    })
+    .catch(err => {
+      console.error("Erro:", err);
+      msg.textContent = "⚠️ Erro de conexão com o servidor.";
+      msg.style.color = "var(--danger)";
+      btn.disabled = false;
+      btn.innerText = "CRIAR MINHA CONTA";
+    });
+  }
+
+  // Atalho Tecla Enter
+  document.addEventListener('keypress', function(e) {
+    if(e.key === 'Enter') registrar();
+  });
+</script>
+
+</body>
 </html>

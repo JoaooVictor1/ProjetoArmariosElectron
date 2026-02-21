@@ -1,97 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema de Armários - Mercado</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --primary: #2563eb;
-        --success: #16a34a;
-        --danger: #dc2626;
-        --bg: #f1f5f9; /* Um cinza mais suave e moderno */
+        /* Paleta Dark "Onyx & Slate" - Mais escura e elegante */
+        --bg-body: #0a0c10;      /* Fundo quase preto */
+        --bg-card: #161b22;      /* Cartão levemente mais claro que o fundo */
+        --bg-input: #0d1117;     /* Input profundo */
+        --primary: #58a6ff;      /* Azul "GitHub" style */
+        --primary-hover: #1f6feb;
+        --success: #238636;      /* Verde sólido */
+        --danger: #da3633;       /* Vermelho vibrante */
+        --text-main: #c9d1d9;    /* Cinza claro para leitura */
+        --text-muted: #8b949e;   /* Cinza para detalhes */
+        --border: #30363d;       /* Bordas sutis */
       }
 
       body {
         font-family: "Inter", sans-serif;
-        background-color: var(--bg);
+        background-color: var(--bg-body);
         margin: 0;
-        color: #1e293b;
+        color: var(--text-main);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
       }
 
       header {
-        background: #1e293b;
+        background: var(--bg-card);
         color: white;
-        padding: 0 20px;
-        height: 70px;
+        padding: 0 24px;
+        height: 65px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid var(--border);
       }
 
       .header-title {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
         font-weight: 700;
+        letter-spacing: 1px;
+        color: #f0f6fc;
       }
 
-      /* Estilo do Botão de Logout */
       .btn-logout {
-        background: rgba(255, 255, 255, 0.1);
-        color: #fca5a5;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 8px 16px;
-        border-radius: 8px;
+        background: transparent;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        padding: 6px 14px;
+        border-radius: 6px;
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 500;
         transition: all 0.2s;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
       }
 
       .btn-logout:hover {
-        background: var(--danger);
-        color: white;
+        background: #21262d;
+        color: var(--danger);
         border-color: var(--danger);
       }
 
       .container {
-        max-width: 450px;
-        margin: 40px auto;
-        padding: 20px;
+        max-width: 400px;
+        width: 90%;
+        margin: 50px auto;
       }
 
       .search-card {
-        background: white;
+        background: var(--bg-card);
         padding: 30px;
-        border-radius: 16px;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        text-align: center;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.5);
       }
 
       h2 {
         margin-top: 0;
-        margin-bottom: 20px;
-        font-size: 1.4rem;
-        color: #334155;
+        margin-bottom: 24px;
+        font-size: 1.3rem;
+        font-weight: 600;
+        text-align: center;
+        color: #f0f6fc;
       }
 
       .input-group {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 16px;
       }
 
       input[type="number"] {
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 8px;
         padding: 14px;
-        border: 2px solid #e2e8f0;
-        border-radius: 10px;
-        font-size: 1rem;
+        color: white;
+        font-size: 1.2rem;
         outline: none;
-        transition: border-color 0.2s;
+        transition: border 0.2s;
         text-align: center;
       }
 
@@ -99,20 +114,26 @@
         border-color: var(--primary);
       }
 
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
       .btn-search {
         background: var(--primary);
         color: white;
         border: none;
         padding: 14px;
-        border-radius: 10px;
+        border-radius: 8px;
         font-weight: 600;
         cursor: pointer;
-        font-size: 1rem;
+        font-size: 0.95rem;
         transition: filter 0.2s;
       }
 
       .btn-search:hover {
-        filter: brightness(1.1);
+        filter: brightness(1.2);
       }
 
       #resultado {
@@ -120,48 +141,59 @@
       }
 
       .status-card {
-        background: white;
+        background: var(--bg-card);
         padding: 20px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        animation: fadeIn 0.3s ease;
+        text-align: center;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 10px;
         border-radius: 12px;
-        border-left: 5px solid #ccc;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        animation: slideIn 0.3s ease-out;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 12px;
       }
 
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .disponivel {
-        border-left-color: var(--success);
-      }
-      .ocupado {
-        border-left-color: var(--danger);
-      }
+      .disponivel .badge { background: rgba(35, 134, 54, 0.2); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.3); }
+      .ocupado .badge { background: rgba(218, 54, 51, 0.1); color: #f85149; border: 1px solid rgba(248, 81, 73, 0.3); }
 
       .btn-confirm {
         width: 100%;
-        margin-top: 15px;
         padding: 12px;
         background: var(--success);
         color: white;
         border: none;
-        border-radius: 8px;
-        font-weight: bold;
+        border-radius: 6px;
+        font-weight: 600;
         cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .btn-confirm:hover { filter: brightness(1.1); }
+
+      .usuario-info {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin: 10px 0;
+        padding: 8px;
+        background: rgba(0,0,0,0.2);
+        border-radius: 6px;
       }
     </style>
   </head>
   <body>
     <header>
-      <div class="header-title">Mercado Lockers</div>
+      <div class="header-title">MERCADO LOCKERS</div>
       <button class="btn-logout" onclick="fazerLogout()">Sair</button>
     </header>
 
@@ -169,130 +201,97 @@
       <div class="search-card">
         <h2>Consultar Armário</h2>
         <div class="input-group">
-          <input
-            type="number"
-            id="numeroArmario"
-            placeholder="Digite o número (ex: 120)"
-            min="1"
-          />
+          <input type="number" id="numeroArmario" placeholder="Ex: 101" min="1" />
           <button class="btn-search" onclick="buscarArmario()">
-            VERIFICAR STATUS
+            VERIFICAR
           </button>
         </div>
       </div>
-
       <div id="resultado"></div>
     </div>
 
     <script>
-      // Verificação de autenticação
+      /* --- LÓGICA MANTIDA CONFORME SOLICITADO --- */
       const token = localStorage.getItem("token");
-      if (!token) {
-        window.location.href = "login.html";
-      }
+      if (!token) window.location.href = "login.html";
 
-      // Função de Logout
       function fazerLogout() {
         localStorage.removeItem("token");
         window.location.href = "login.html";
       }
 
-      //Ocupar armario
-
       async function ocuparArmario(numero) {
         try {
-          const response = await fetch(
-            "http://localhost:3000/armarios/ocupar",
-            {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ numero }),
+          const response = await fetch("http://localhost:3000/armarios/ocupar", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
             },
-          );
-
+            body: JSON.stringify({ numero }),
+          });
           const dados = await response.json();
           alert(dados.message || "Armário ocupado!");
-          buscarArmario(); // atualiza a tela
+          buscarArmario();
         } catch (err) {
-          console.error(err);
           alert("Erro ao ocupar armário");
         }
       }
 
-async function liberarArmario(numero) {
-  try {
-    const response = await fetch("http://localhost:3000/armarios/liberar", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ numero }), // precisa ser assim
-    });
-
-    const dados = await response.json();
-    alert(dados.message || "Armário liberado!");
-    buscarArmario(); // atualiza a tela
-  } catch (err) {
-    console.error(err);
-    alert("Erro ao liberar armário");
-  }
-}
-
+      async function liberarArmario(numero) {
+        try {
+          const response = await fetch("http://localhost:3000/armarios/liberar", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ numero }),
+          });
+          const dados = await response.json();
+          alert(dados.message || "Armário liberado!");
+          buscarArmario();
+        } catch (err) {
+          alert("Erro ao liberar armário");
+        }
+      }
 
       async function buscarArmario() {
         const numero = document.getElementById("numeroArmario").value.trim();
         const divResultado = document.getElementById("resultado");
-
         if (!numero) return;
 
-        divResultado.innerHTML = `
-    <div class="status-card">
-      Consultando armário #${numero}...
-    </div>
-  `;
+        divResultado.innerHTML = `<div class="status-card"><span style="color:var(--text-muted)">Buscando...</span></div>`;
 
         try {
-          const response = await fetch(
-            `http://localhost:3000/armarios/${numero}`,
-            {
-              headers: { Authorization: `Bearer ${token}` },
-            },
-          );
+          const response = await fetch(`http://localhost:3000/armarios/${numero}`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
           const dados = await response.json();
-
+          const isLivre = dados.status === "livre";
+          
           let html = `
-      <div class="status-card ${dados.status === "livre" ? "disponivel" : "ocupado"}">
-        Armário #${dados.numero} - ${dados.status}
-        ${dados.usuario ? `<br>Usuário: ${dados.usuario}` : ""}
-    `;
+            <div class="status-card ${isLivre ? "disponivel" : "ocupado"}">
+              <span class="badge">${isLivre ? 'Livre' : 'Em uso'}</span>
+              <div style="font-weight:bold; font-size:1.1rem; margin-bottom:5px;">Armário #${dados.numero}</div>
+              ${dados.usuario ? `<div class="usuario-info">Ocupado por: ${dados.usuario}</div>` : ""}
+          `;
 
-          if (dados.status === "livre") {
-            html += `<button class="btn-confirm" onclick="ocuparArmario(${dados.numero})">Ocupar</button>`;
+          if (isLivre) {
+            html += `<button class="btn-confirm" onclick="ocuparArmario(${dados.numero})">RESERVAR AGORA</button>`;
+          } else {
+            html += `<button class="btn-confirm" style="background:var(--danger)" onclick="liberarArmario(${dados.numero})">LIBERAR</button>`;
           }
 
-          if (dados.status === "ocupado") {
-            html += `<button class="btn-confirm" style="background:#dc2626" onclick="liberarArmario(${dados.numero})">Liberar</button>`;
-          }
-
-          html += `</div>`; // fecha a div
-
-          divResultado.innerHTML = html;
+          divResultado.innerHTML = html + `</div>`;
         } catch (err) {
-          console.error("Erro ao buscar:", err);
-          divResultado.innerHTML = `<div class="status-card ocupado">Erro ao consultar armário</div>`;
+          divResultado.innerHTML = `<div class="status-card ocupado">Erro na conexão</div>`;
         }
       }
 
-      // Atalho tecla Enter
-      document
-        .getElementById("numeroArmario")
-        .addEventListener("keypress", function (e) {
-          if (e.key === "Enter") buscarArmario();
-        });
+      document.getElementById("numeroArmario").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") buscarArmario();
+      });
     </script>
   </body>
 </html>

@@ -2,41 +2,89 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Painel Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Admin - Mercado Lockers</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* Sincronizando com o tema do Dashboard */
+        :root {
+            --bg-body: #0a0c10;
+            --bg-card: #161b22;
+            --bg-input: #0d1117;
+            --primary: #58a6ff;
+            --border: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+        }
+
+        body {
+            background-color: var(--bg-body) !important;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dark-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+
+        .custom-table th {
+            background-color: #0d1117;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .custom-table td {
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Scrollbar personalizada para combinar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    </style>
 </head>
-<body class="bg-slate-100 min-h-screen p-8">
+<body class="min-h-screen">
 
-    <div class="max-w-5xl mx-auto bg-white shadow-xl rounded-2xl p-6">
+    <header class="dark-card h-[65px] flex justify-between items-center px-6 mb-8">
+        <div class="font-bold tracking-wider text-[#58a6ff]">MERCADO LOCKERS <span class="text-xs ml-2 text-rose-500 font-normal">ADMIN</span></div>
+        <button onclick="logout()" 
+            class="border border-[#30363d] text-slate-400 px-4 py-1.5 rounded-md hover:bg-[#21262d] hover:text-rose-400 transition-all text-sm font-medium">
+            Sair
+        </button>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4">
         
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold text-slate-800">
-                Painel do Administrador
-            </h1>
-            <button onclick="logout()" 
-                class="bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-900">
-                Sair
-            </button>
+        <div class="flex flex-col md:flex-row justify-between items-end mb-6 gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-white">Gerenciamento Geral</h1>
+                <p class="text-slate-500 text-sm">Controle total de status e ocupação dos armários</p>
+            </div>
+            <div class="text-xs text-slate-500 italic">
+                Painel Atualizado em Tempo Real
+            </div>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="min-w-full border border-slate-200 rounded-lg">
-                <thead class="bg-slate-200 text-slate-700">
-                    <tr>
-                        <th class="p-3 text-left">Número</th>
-                        <th class="p-3 text-left">Status</th>
-                        <th class="p-3 text-left">Usuário</th>
-                        <th class="p-3 text-right">Ações</th>
-                    </tr>
-                </thead>
+        <div class="dark-card rounded-xl overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="min-w-full custom-table text-sm text-left">
+                    <thead>
+                        <tr>
+                            <th class="p-4 font-semibold uppercase tracking-wider">Número</th>
+                            <th class="p-4 font-semibold uppercase tracking-wider">Status</th>
+                            <th class="p-4 font-semibold uppercase tracking-wider">Usuário</th>
+                            <th class="p-4 font-semibold uppercase tracking-wider text-right">Ações</th>
+                        </tr>
+                    </thead>
 
-                <!-- AQUI ESTÁ O QUE ESTAVA FALTANDO -->
-                <tbody id="armarios-tbody" class="divide-y divide-slate-200">
-                </tbody>
-
-            </table>
+                    <tbody id="armarios-tbody" class="divide-y divide-[#30363d]">
+                        </tbody>
+                </table>
+            </div>
         </div>
-
     </div>
 
 <script>
@@ -61,9 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            if (!res.ok) {
-                throw new Error("Erro de autenticação");
-            }
+            if (!res.ok) throw new Error("Erro de autenticação");
 
             await carregarArmarios();
 
@@ -90,25 +136,35 @@ document.addEventListener("DOMContentLoaded", () => {
             data.armarios.forEach(a => {
                 const isLivre = a.status === 'livre';
                 const tr = document.createElement('tr');
+                tr.className = "hover:bg-[#1c2128] transition-colors";
 
                 tr.innerHTML = `
-                    <td class="p-3 font-bold text-slate-700">#${a.numero}</td>
-                    <td class="p-3">
-                        <span class="${isLivre ? 'text-green-600' : 'text-amber-600'} font-semibold">
-                            ${a.status}
+                    <td class="p-4">
+                        <span class="bg-[#0d1117] px-3 py-1 rounded border border-[#30363d] font-mono text-[#58a6ff]">
+                            #${a.numero}
                         </span>
                     </td>
-                    <td class="p-3">
-                        ${a.usuario ? a.usuario : '---'}
+                    <td class="p-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
+                            isLivre 
+                            ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' 
+                            : 'bg-amber-500/10 text-amber-500 border-amber-500/20'
+                        }">
+                            <span class="w-1.5 h-1.5 mr-1.5 rounded-full ${isLivre ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+                            ${isLivre ? 'LIVRE' : 'OCUPADO'}
+                        </span>
                     </td>
-                    <td class="p-3 text-right">
+                    <td class="p-4 text-slate-400">
+                        ${a.usuario ? `👤 ${a.usuario}` : '<span class="opacity-30">---</span>'}
+                    </td>
+                    <td class="p-4 text-right">
                         ${isLivre
                             ? `<button onclick="executarAcao('ocupar', ${a.numero})"
-                                class="bg-emerald-600 text-white px-3 py-1 rounded hover:bg-emerald-700">
+                                class="bg-[#238636] text-white px-4 py-1.5 rounded-md hover:bg-[#2ea043] transition-all text-xs font-bold uppercase">
                                 Ocupar
                                </button>`
                             : `<button onclick="executarAcao('liberar', ${a.numero})"
-                                class="bg-rose-600 text-white px-3 py-1 rounded hover:bg-rose-700">
+                                class="bg-[#da3633] text-white px-4 py-1.5 rounded-md hover:bg-[#f85149] transition-all text-xs font-bold uppercase">
                                 Liberar
                                </button>`
                         }
@@ -120,7 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (err) {
             console.error("Erro ao carregar:", err);
-            alert('Erro ao carregar armários: ' + err.message);
         }
     }
 
@@ -136,7 +191,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (!res.ok) throw new Error(await res.text());
-
             await carregarArmarios();
 
         } catch (err) {
@@ -150,7 +204,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     verificarAdminBackend();
-
 });
 </script>
 
