@@ -1,21 +1,31 @@
-const { app, BrowserWindow } = require('electron');
-const path = require('path');
+const { app, BrowserWindow } = require("electron");
+const { spawn } = require("child_process");
+const path = require("path");
+
+let mainWindow;
+let serverProcess;
 
 function createWindow() {
-  const win = new BrowserWindow({
-    width: 1000,
-    height: 700,
+  mainWindow = new BrowserWindow({
+    width: 1100,
+    height: 750
   });
 
-  // Se for frontend HTML local:
-  win.loadFile('index.html');
-
-  // Se for frontend rodando em servidor:
-  // win.loadURL('http://localhost:3000');
+  mainWindow.loadURL("http://localhost:3000");
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  serverProcess = spawn("node", ["server.js"], {
+    cwd: __dirname,
+    shell: true
+  });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
+  setTimeout(() => {
+    createWindow();
+  }, 2000);
+});
+
+app.on("window-all-closed", () => {
+  if (serverProcess) serverProcess.kill();
+  if (process.platform !== "darwin") app.quit();
 });

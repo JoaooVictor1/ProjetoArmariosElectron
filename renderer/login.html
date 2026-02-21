@@ -19,37 +19,45 @@
 </div>
 
 <script>
-
-//seja tiver logado vai direto pro armario escolher
-
+// Se já estiver logado, redireciona pelo nível do usuário
 const token = localStorage.getItem("token");
 if (token) {
-  window.location.href = "dashboard.html";
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    if (payload.nivel === "admin") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "dashboard.html";
+    }
+  } catch (e) {
+    localStorage.removeItem("token");
+  }
 }
 
-  function login() {
+function login() {
+  const usuario = document.getElementById("cpf").value;
+  const senha = document.getElementById("senha").value;
 
-        const usuario = document.getElementById("cpf").value;
-        const senha = document.getElementById("senha").value;
-
-        fetch("http://localhost:3000/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ usuario, senha })
-        })
-        .then(res => res.json())
-        .then(data => {
-
-            if (data.token) {
-                localStorage.setItem("token", data.token);
-                window.location.href = "dashboard.html";
-            } else {
-                alert(data.message || "Erro no login");
-            }
-
-        });
+  fetch("http://localhost:3000/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ usuario, senha })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.token) {
+      localStorage.setItem("token", data.token);
+      const payload = JSON.parse(atob(data.token.split(".")[1]));
+      if (payload.nivel === "admin") {
+        window.location.href = "admin.html";
+      } else {
+        window.location.href = "dashboard.html";
+      }
+    } else {
+      alert(data.message || "Erro no login");
     }
-
+  });
+}
 </script>
 
 </body>
