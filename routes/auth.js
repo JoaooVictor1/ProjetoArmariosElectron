@@ -86,4 +86,33 @@ router.post("/login", (req, res) => {
   );
 });
 
+// mudar senha
+
+router.post("/change-password", async (req, res) => {
+  const { usuario, senhaAtual, novaSenha } = req.body;
+
+  if (!usuario || !senhaAtual || !novaSenha)
+    return res.status(400).json({ message: "Preencha todos os campos" });
+
+  db.get("SELECT * FROM usuarios WHERE usuario = ?", [usuario], async (err, row) => {
+    if (err) return res.status(500).json({ message: "Erro no servidor" });
+    if (!row) return res.status(404).json({ message: "Usuário não encontrado" });
+
+    const senhaValida = await bcrypt.compare(senhaAtual, row.senha);
+    if (!senhaValida)
+      return res.status(401).json({ message: "Senha atual incorreta" });
+
+    const novaSenhaHash = await bcrypt.hash(novaSenha, 10);
+
+    db.run(
+      "UPDATE usuarios SET senha = ? WHERE usuario = ?",
+      [novaSenhaHash, usuario],
+      function (err) {
+        if (err) return res.status(500).json({ message: "Erro ao atualizar senha" });
+        res.json({ message: "Senha alterada com sucesso" });
+      }
+    );
+  });
+});
+
 module.exports = router;
